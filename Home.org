@@ -1,28 +1,39 @@
 
 * Usage:
 
-** HTTP Header
-	| Status Code |  说明  | Body |
-        |---+---+-----|
-	|  200	  | send succeed. | {“msgId”:”0A021F7300002A9F0000000006531D6F”,”sendStatus”:”SEND_OK”} |	
-	| 400 	  | exec failed | {“code”:”BODY_TOO_BIG”,”info”:”Message body size exceeds the upper limit of 64KB”} |
-	| 400 	  | exec failed | params error! |
-	| 408     | request timeout |  |
-
-** Send message
+** Producer
+*** Send message
  
 | field | instruction |
 |---+---+-----|
 | URL | http://yourdomain/message |
 | METHOD | POST |
-| Header | - **SourceId**: 原系统ID|
-| | - **Signature**: Topic-tag-time|
-| |- **ProducerI**: 生产者ID|
-| | - **seriesId**: 序列号，唯一标示，用于问题追踪 |
+| Header[] | SourceId: SourceId  |
+| Header[] | Signature: Topic-tag-time |
+| Header[] | ProducerId: producerId |
+| Header[] | seriesId: seriesId |
+| Body | your message.(must be JSON&UTF8) |
 
+*** Response 
+	| Status Code |  说明  | Body |
+	|  200	  | send succeed. | {“msgId”:”0A021F7300002A9F0000000006531D6F”,”sendStatus”:”SEND_OK”} |	
+	| 400 	  | exec failed | {“code”:”BODY_TOO_BIG”,”info”:”Message body size exceeds the upper limit of 64KB”} |
+	| 400 	  | exec failed | params error! |
+	| 408     | request timeout |  |
 
-   > refer from [aliyun](https://help.aliyun.com/document_detail/29573.html "MQ HTTP CLIENT")
+** Consumer
+*** Send message
+ | field | instruction |
+|---+---+-----|
+| URL | http://yourdomain/message |
+| METHOD | GET |
+| Header[] | SourceId: SourceId  |
+| Header[] | Signature: Topic-tag-time |
+| Header[] | ConsumerId: consumerId |
+| Header[] | seriesId: seriesId |
 
-
-  
-   
+*** Response
+| Status code |	说明 | Body（JSON 格式）|
+| 200         | read succeed! It will return messages up to 32. |[{“body”:”HelloMQ”,”bornTime”:”1418973464204”,   “msgHandle”:”X1BFTkRJTkdNU0dfXyVSRVRSWSUkbG9uZ2ppJENJRF9sb25namlfdGxvbmdqaQ==”,   “msgId”:”0A021F7300002A9F000000000647076D”,”reconsumeTimes”:1}] |
+| 400 | query error | {“code”:”TOPIC_NOT_EXIST”,”info”:”topic not exist”} |
+| 408 | time out | |
