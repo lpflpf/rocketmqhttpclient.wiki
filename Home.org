@@ -1,0 +1,22 @@
+
+* Usage:
+
+** HTTP Header
+	| Status Code |  说明  | Body |
+	|  201	  | send succeed. | {“msgId”:”0A021F7300002A9F0000000006531D6F”,”sendStatus”:”SEND_OK”} |	
+	| 400 	  | exec failed | {“code”:”BODY_TOO_BIG”,”info”:”Message body size exceeds the upper limit of 64KB”} |
+	| 408 | request timeout | exceeds 15 minitues |
+
+** Send message
+
+| field | instruction |
+| URL | http://yourdomain/message |
+| METHOD | POST |
+| Header | 
+
+
+   > refer from [aliyun](https://help.aliyun.com/document_detail/29573.html "MQ HTTP CLIENT")
+
+
+  
+   
