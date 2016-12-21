@@ -3,16 +3,22 @@
 
 ** HTTP Header
 	| Status Code |  说明  | Body |
-	|  201	  | send succeed. | {“msgId”:”0A021F7300002A9F0000000006531D6F”,”sendStatus”:”SEND_OK”} |	
+        |---+---+-----|
+	|  200	  | send succeed. | {“msgId”:”0A021F7300002A9F0000000006531D6F”,”sendStatus”:”SEND_OK”} |	
 	| 400 	  | exec failed | {“code”:”BODY_TOO_BIG”,”info”:”Message body size exceeds the upper limit of 64KB”} |
-	| 408 | request timeout | exceeds 15 minitues |
+	| 400 	  | exec failed | params error! |
+	| 408     | request timeout |  |
 
 ** Send message
-
+ 
 | field | instruction |
+|---+---+-----|
 | URL | http://yourdomain/message |
 | METHOD | POST |
-| Header | 
+| Header | - **SourceId**: 原系统ID|
+| | - **Signature**: Topic-tag-time|
+| |- **ProducerI**: 生产者ID|
+| | - **seriesId**: 序列号，唯一标示，用于问题追踪 |
 
 
    > refer from [aliyun](https://help.aliyun.com/document_detail/29573.html "MQ HTTP CLIENT")
